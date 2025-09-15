@@ -1,0 +1,4 @@
+build: npm run build
+build_path: build
+dev: npm start
+install: npm install

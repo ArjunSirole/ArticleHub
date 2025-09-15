@@ -1,0 +1,309 @@
+/* src/components/Articles/ArticleCard.css */
+
+.article-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  padding: 0; /* Remove padding to control layout better */
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  min-width: 0; /* Allow shrinking in the grid */
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden; /* Ensure clean borders */
+  height: auto;
+  min-height: 420px; /* Ensure consistent card heights */
+}
+
+.article-card:hover {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  transform: translateY(-5px);
+}
+
+/* Card Content Container */
+.article-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+}
+
+.article-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3.4rem; /* Consistent title space */
+}
+
+.article-summary {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1; /* Take available space */
+  min-height: 4.5rem; /* Consistent summary space */
+}
+
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+  align-items: center;
+}
+
+.article-author {
+  font-weight: 500;
+  color: #555;
+}
+
+.article-date {
+  font-style: italic;
+  color: #888;
+}
+
+.article-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #667eea;
+  text-align: center;
+  margin-bottom: 18px;
+  padding: 8px 0;
+  background: #f8f9ff;
+  border-radius: 6px;
+  margin-top: auto; /* Push to bottom area */
+}
+
+/* Button Container */
+.button-container {
+  margin-top: auto; /* Always at bottom */
+  padding-top: 0;
+}
+
+/* Enhanced Button Styles */
+.purchase-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Default Purchase Button (Blue) */
+.purchase-btn:not(.view-article):not(:disabled) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.purchase-btn:not(.view-article):not(:disabled):hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* View Article Button (Green) */
+.purchase-btn.view-article {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.purchase-btn.view-article:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+/* Disabled Button */
+.purchase-btn:disabled {
+  background: #e5e7eb !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.purchase-btn:disabled:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Button Icon */
+.btn-icon {
+  font-size: 1.1rem;
+  margin-right: 4px;
+}
+
+/* Grid Layout */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  margin-top: 24px;
+  padding: 0 10px;
+}
+
+/* Loading Animation */
+.purchase-btn.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.purchase-btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 8px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .articles-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 0 5px;
+  }
+  
+  .article-content {
+    padding: 20px;
+  }
+  
+  .article-card {
+    min-height: 380px;
+  }
+  
+  .purchase-btn {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0;
+  }
+  
+  .article-card {
+    margin-bottom: 16px;
+    min-height: 360px;
+  }
+  
+  .article-content {
+    padding: 18px;
+  }
+  
+  .purchase-btn {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .article-title {
+    font-size: 1.2rem;
+    min-height: 3rem;
+  }
+  
+  .article-price {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .article-content {
+    padding: 16px;
+  }
+  
+  .purchase-btn {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+  
+  .article-title {
+    font-size: 1.1rem;
+    min-height: 2.8rem;
+  }
+  
+  .article-summary {
+    font-size: 0.9rem;
+    min-height: 4rem;
+  }
+  
+  .article-meta {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+}
+
+/* Special States */
+.article-card.featured {
+  border: 2px solid #667eea;
+}
+
+.article-card.new::before {
+  content: 'NEW';
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #10b981;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  z-index: 1;
+}
+
+/* Hover Effects */
+.purchase-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.purchase-btn:hover::before {
+  left: 100%;
+}
